@@ -1,0 +1,89 @@
+name: GitHub Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.created && !github.event.deleted
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      release-tag: ${{ github.ref_name }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: github-release
+    permissions:
+      contents: write
+    steps:
+      - name: Download this run's tested artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-binaries
+          path: dist
+      - name: Verify hashes and optionally sign the checksums
+        working-directory: dist
+        shell: bash
+        env:
+          SIGNING_KEY_PEM: ${{ secrets.MIUGEEK_RELEASE_ED25519_PRIVATE_KEY }}
+          VERIFY_KEY_PEM: ${{ secrets.MIUGEEK_RELEASE_ED25519_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          stem="MiuGeek-${GITHUB_REF_NAME#v}"
+          sha256sum -- "${stem}-Extension.zip" "${stem}-Mobile.html" | cmp SHA256SUMS -
+          if [[ -z "$SIGNING_KEY_PEM" && -z "$VERIFY_KEY_PEM" ]]; then
+            printf '%s\n' 'No signing keys configured. Publishing checksums without a detached signature.'
+            exit 0
+          fi
+          if [[ -z "$SIGNING_KEY_PEM" || -z "$VERIFY_KEY_PEM" ]]; then
+            printf '%s\n' 'Both release signing secrets must be configured, or neither.' >&2
+            exit 1
+          fi
+          keys="$(mktemp -d)"
+          trap 'rm -rf -- "$keys"' EXIT
+          printf '%s\n' "$SIGNING_KEY_PEM" > "$keys/private.pem"
+          printf '%s\n' "$VERIFY_KEY_PEM" > "$keys/public.pem"
+          unset SIGNING_KEY_PEM VERIFY_KEY_PEM
+          openssl pkey -passin pass: -in "$keys/private.pem" -pubout -outform DER -out "$keys/derived.der"
+          openssl pkey -pubin -in "$keys/public.pem" -outform DER -out "$keys/configured.der"
+          cmp -s "$keys/derived.der" "$keys/configured.der" || { echo 'Signing keys do not match.' >&2; exit 1; }
+          openssl pkey -pubin -in "$keys/public.pem" -text_pub -noout > "$keys/public.txt"
+          grep -qx 'ED25519 Public-Key:' "$keys/public.txt" || { echo 'Only Ed25519 signing keys are accepted.' >&2; exit 1; }
+          openssl pkey -pubin -in "$keys/public.pem" -pubout -out MiuGeek-Release-Public-Key.pem
+          openssl pkeyutl -sign -rawin -passin pass: -inkey "$keys/private.pem" -in SHA256SUMS -out SHA256SUMS.sig
+          openssl pkeyutl -verify -rawin -pubin -inkey MiuGeek-Release-Public-Key.pem -in SHA256SUMS -sigfile SHA256SUMS.sig
+      - name: Publish a GitHub Release for the existing tag
+        working-directory: dist
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          stem="MiuGeek-${GITHUB_REF_NAME#v}"
+          files=("${stem}-Extension.zip" "${stem}-Mobile.html" SHA256SUMS)
+          sha256sum -- "${stem}-Extension.zip" "${stem}-Mobile.html" | cmp SHA256SUMS -
+          if [[ -f SHA256SUMS.sig || -f MiuGeek-Release-Public-Key.pem ]]; then
+            test -f SHA256SUMS.sig && test -f MiuGeek-Release-Public-Key.pem
+            openssl pkeyutl -verify -rawin -pubin -inkey MiuGeek-Release-Public-Key.pem -in SHA256SUMS -sigfile SHA256SUMS.sig
+            files+=(SHA256SUMS.sig MiuGeek-Release-Public-Key.pem)
+          fi
+          built_commit="$(cat RELEASE-COMMIT)"
+          [[ "$built_commit" =~ ^[0-9a-f]{40}$ ]]
+          tagged_commit="$(gh api "repos/$GH_REPO/commits/tags%2F$GITHUB_REF_NAME" --jq '.sha')"
+          [[ "$built_commit" == "$tagged_commit" ]] || { echo 'Remote tag does not point to the tested commit.' >&2; exit 1; }
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" --verify-tag --generate-notes --title "MiuGeek ${GITHUB_REF_NAME#v}"

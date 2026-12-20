@@ -1,0 +1,90 @@
+#settings {
+  width: min(880px, calc(100% - 40px));
+  height: min(694px, 92dvh);
+  padding: 28px;
+  overflow: hidden;
+}
+#settings[open],
+.tabs,
+.rows,
+.block,
+.segments,
+.colors label,
+.summary,
+.day {
+  display: flex;
+}
+#settings[open],
+.rows,
+.tabs,
+.block {
+  flex-direction: column;
+}
+#settings h2 {
+  font-size: 32px;
+}
+.field {
+  height: 56px;
+  border-radius: 32px;
+  background: var(--high);
+  padding-inline: 20px;
+  flex-shrink: 0;
+}
+.field input {
+  font-size: 16px;
+}
+.panes {
+  --tab-rail-width: 225px;
+  --tab-gap: 24px;
+  --tab-motion: 220ms cubic-bezier(.2, 0, 0, 1);
+  display: grid;
+  grid-template-columns: var(--tab-rail-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--tab-gap);
+  min-height: 0;
+  margin-top: 22px;
+  flex: 1;
+  transition: grid-template-columns var(--tab-motion), grid-template-rows var(--tab-motion),
+    row-gap var(--tab-motion), column-gap var(--tab-motion);
+}
+#settings[data-filtering] .panes {
+  --tab-rail-width: 0px;
+  --tab-rail-height: 0px;
+  --tab-gap: 0px;
+}
+.settings-tab-slot {
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  transition: opacity 140ms ease-out;
+}
+#settings[data-filtering] .settings-tab-slot { opacity: 0; }
+.tabs {
+  width: 225px;
+  align-items: stretch;
+  gap: 4px;
+}
+.tabs button {
+  justify-content: start;
+  gap: 14px;
+  padding-inline: 18px;
+  font-weight: 510;
+}
+.tabs button:focus-visible { outline-offset: -3px; }
+.tabs [aria-pressed='true'],
+.pill {
+  color: var(--pcText);
+  background: var(--pc);
+}
+#sections {
+  /* Clip the current scrolled rows, not their individual connected corners. */
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px clamp(10px, 2.8vw, 14px);
+  border-radius: 24px;
+  scroll-padding-block: 10px;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-color: var(--outline) transparent;
+}

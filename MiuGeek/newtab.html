@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f5">
+<title>New tab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="vectors" width="0" height="0" aria-hidden="true"><defs>
+<path id="shape0"/><path id="shape1"/><path id="shape2"/><path id="shape3"/>
+<filter id="grade" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncR type="table"/><feFuncG type="table"/><feFuncB type="table"/></feComponentTransfer>
+</filter></defs></svg>
+<main>
+<header id="editBar" hidden></header>
+<div id="topTools">
+<button hidden type="button" id="infoPhoto" data-do="credit" aria-haspopup="dialog"></button>
+<nav id="controls"></nav>
+</div>
+<section id="hero">
+<div id="art"></div>
+<div class="timeblock"><div id="clock"><time></time><small></small></div><div id="today"></div></div>
+</section>
+<div id="finder">
+<form id="search" role="search" autocomplete="off">
+<button type="button" id="google" aria-haspopup="dialog"><img hidden src="assets/duck.png" alt=""></button>
+<input type="text" id="q" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="suggest" spellcheck="false" autocapitalize="off" enterkeyhint="search">
+<kbd aria-hidden="true">/</kbd><button type="button" id="clear" hidden></button><button type="submit" id="go"></button>
+</form>
+<div id="suggest" role="listbox" hidden></div>
+</div>
+<nav id="shortcuts"></nav>
+<div id="tray" hidden></div>
+<section id="widgets">
+<article id="weather"></article>
+<article id="calendar"></article>
+<article id="focus"></article>
+<article id="notes"></article><article id="github"></article><article id="hackerNews" hidden></article>
+</section>
+</main>
+<dialog id="settings"></dialog>
+<dialog id="modal"></dialog>
+<div id="toast" popover="manual" hidden>
+  <span role="status" aria-live="polite" aria-atomic="true"></span>
+  <button type="button" class="snackAction" hidden></button>
+  <button type="button" class="snackClose"></button>
+</div>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>

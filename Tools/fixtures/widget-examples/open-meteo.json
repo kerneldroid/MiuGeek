@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "widget-weather-berlin",
+  "title": "Berlin • current conditions",
+  "tone": "secondary",
+  "source": { "kind": "openMeteo", "latitude": 52.52, "longitude": 13.405 },
+  "items": [
+    { "type": "metric", "label": "Temperature", "value": "—", "path": ["current", "temperature_2m"], "unit": " °C" },
+    { "type": "metric", "label": "Humidity", "value": "—", "path": ["current", "relative_humidity_2m"], "unit": "%" },
+    { "type": "metric", "label": "Wind", "value": "—", "path": ["current", "wind_speed_10m"], "unit": " km/h" }
+  ]
+}

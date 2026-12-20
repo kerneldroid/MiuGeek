@@ -1,0 +1,145 @@
+.rows {
+  border-radius: 24px;
+  gap: 2px;
+  margin-bottom: 20px;
+}
+.rows > * {
+  background: var(--surface);
+  border-radius: 4px;
+}
+.rows > :first-child {
+  border-start-start-radius: 24px;
+  border-start-end-radius: 24px;
+}
+.rows > :last-child {
+  border-end-start-radius: 24px;
+  border-end-end-radius: 24px;
+}
+.rows > button:hover {
+  background: var(--high);
+}
+.row,
+.block {
+  padding: 12px 18px;
+  gap: 12px;
+  font-weight: 500;
+  min-height: 56px;
+  text-align: left;
+  line-height: 1.35;
+}
+.row:has(small) {
+  min-height: 72px;
+}
+.row small,
+.location p,
+.forecast p {
+  font-size: 14px;
+  display: block;
+  font-weight: 400;
+  color: var(--sub);
+  margin-top: 4px;
+}
+.row span {
+  overflow-wrap: anywhere;
+}
+.row:active {
+  transform: scale(0.99);
+}
+.track {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 32px;
+  background: var(--high);
+  border: 2px solid var(--outline);
+  border-radius: 99px;
+  flex: none;
+  transition:
+    background var(--fade),
+    border-color var(--fade);
+}
+.track span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--outline);
+  color: var(--high);
+  transition:
+    width var(--ease),
+    height var(--ease),
+    left var(--ease),
+    background var(--fade);
+}
+.track i {
+  font-size: 16px;
+}
+[aria-checked='true'] .track {
+  border-color: var(--p);
+  background: var(--p);
+}
+[aria-checked='true'] .track span {
+  left: 34px;
+  background: var(--onp);
+  color: var(--p);
+}
+.switch:active .track span {
+  width: 28px;
+  height: 28px;
+}
+.switch:hover .track span {
+  box-shadow: 0 0 0 8px color-mix(in srgb, currentColor 9%, transparent);
+}
+.segments {
+  gap: 2px;
+  padding-block: 4px;
+}
+.segments button {
+  position: relative;
+  gap: 5px;
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+  padding: 5px;
+  min-height: 40px;
+  background: var(--high);
+  border-radius: 8px;
+  transition:
+    flex var(--ease),
+    background var(--fade),
+    border-radius var(--ease);
+}
+.segments button:before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.segments button:first-child {
+  border-radius: 40px 8px 8px 40px;
+}
+.segments button:last-child {
+  border-radius: 8px 40px 40px 8px;
+}
+.segments button[aria-pressed='true'],
+.filled {
+  border-radius: 40px;
+  background: var(--p);
+  color: var(--onp);
+}
+.segments button:active {
+  flex: 1.15;
+  border-radius: 4px;
+}
+.segments i {
+  font-size: 18px;
+}
+select {
+  border-radius: 20px;
+  padding: 10px 14px;
+  background: var(--high);
+}

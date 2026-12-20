@@ -1,0 +1,19 @@
+/* Keep the wallpaper's crop stable as mobile toolbars collapse. */
+body > #art {
+  height: 100lvh;
+  inset: 0 0 auto;
+  transform-origin: center 36%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='true'] #art {
+    transition:
+      transform 420ms cubic-bezier(0.2, 0, 0, 1),
+      height 430ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  [data-motion='true'] #hero {
+    transition: height 420ms var(--spatial);
+  }
+  [data-motion='true'] #art {
+    transform: scale(var(--zoom, 1));
+  }
+}

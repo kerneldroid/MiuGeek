@@ -1,0 +1,34 @@
+.m3-connected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.m3-connected-list > div:first-child {
+  margin-block-end: 3px;
+}
+.m3-connected-list button {
+  padding: 0 16px;
+  gap: 13px;
+  background: var(--high);
+  justify-content: flex-start;
+  border-radius: 4px;
+}
+.m3-connected-list button:first-of-type {
+  border-start-start-radius: 24px;
+  border-start-end-radius: 24px;
+}
+.m3-connected-list button:last-of-type {
+  border-end-start-radius: 24px;
+  border-end-end-radius: 24px;
+}
+.m3-connected-list button[aria-pressed='true'] {
+  background: var(--pc);
+  color: var(--pcText);
+}
+.m3-connected-list :is(svg, img) {
+  width: 24px;
+  height: 24px;
+}
+.m3-connected-list i {
+  margin-left: auto;
+}

@@ -1,0 +1,113 @@
+#widgets #hackerNews {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  gap: 8px;
+  color: var(--text);
+  background-color: var(--high);
+  --tintGlass: var(--high);
+}
+.hn-head { margin-right: -3px; }
+.hn-site {
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.hn-site:hover, .hn-story-title:hover { color: var(--p); text-decoration: underline; }
+.hn-mark {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 6px;
+}
+.hn-site span { overflow-wrap: anywhere; }
+.hn-refresh {
+  position: relative;
+  transition: transform var(--ease), border-radius var(--ease);
+}
+.hn-refresh:is(:hover, :active, [aria-disabled="true"]) {
+  background-color: var(--p);
+  color: var(--onp);
+}
+.hn-refresh-icon { display: inline-grid; place-items: center; }
+.hn-refresh[aria-disabled="true"] .hn-refresh-icon:has(+ .m3-loading-indicator:not([hidden])) { visibility: hidden; }
+.hn-refresh .m3-loading-indicator {
+  color: inherit;
+  --m3-loading-size: 30px;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+/* During layout editing, only the editor controls should appear interactive. */
+#hackerNews[data-kind='widget'] .hn-refresh { visibility: hidden; }
+.hn-feeds .segments { padding-block: 0; }
+.hn-feeds .segments button { min-height: 40px; padding-inline: 8px; }
+.hn-feeds .segments button[aria-pressed="false"] {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.hn-stories { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.hn-stories > li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+}
+.hn-stories > li + li { border-top: 1px solid var(--line); }
+.hn-story-body { min-width: 0; flex: 1; }
+.hn-story-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 620;
+}
+.hn-story-meta {
+  display: block;
+  color: var(--sub);
+  font-size: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-top: 4px;
+}
+.hn-discussion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 5px;
+  border-radius: 15px;
+  color: var(--p);
+  font-size: 11px;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.hn-discussion svg { width: 18px; height: 18px; }
+.hn-discussion:hover { background: var(--pc); color: var(--pcText); }
+.hn-status {
+  color: var(--sub);
+  font-size: 12px;
+  min-height: 18px;
+}
+.hn-stories:empty + .hn-status { min-height: 38px; }
+@media (forced-colors: none) and (prefers-reduced-transparency: no-preference) {
+  [data-glass='true'] #widgets #hackerNews {
+    background: linear-gradient(135deg, #ffffff16, transparent 66%),
+      color-mix(in srgb, var(--high) 73%, transparent);
+    backdrop-filter: blur(22px) saturate(145%);
+  }
+}
+@media (forced-colors: active) {
+  .hn-refresh:is(:hover, :active, [aria-disabled="true"]) { color: HighlightText; background: Highlight; }
+}

@@ -1,0 +1,19 @@
+/* Shared vertical Material surface; exposed to trusted renderers. */
+.m3-grouped-surface {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.m3-grouped-surface > :not([hidden]) {
+  min-inline-size: 0;
+  border-radius: var(--m3-group-inner, 4px);
+  background: var(--m3-group-row, var(--surface));
+}
+.m3-grouped-surface > :nth-child(1 of :not([hidden])) {
+  border-start-start-radius: var(--m3-group-radius, 24px);
+  border-start-end-radius: var(--m3-group-radius, 24px);
+}
+.m3-grouped-surface > :nth-last-child(1 of :not([hidden])) {
+  border-end-start-radius: var(--m3-group-radius, 24px);
+  border-end-end-radius: var(--m3-group-radius, 24px);
+}

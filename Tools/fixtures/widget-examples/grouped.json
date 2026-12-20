@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "widget-grouped-home",
+  "title": "Home status",
+  "tone": "surface",
+  "layout": "grouped",
+  "items": [
+    { "type": "metric", "label": "Plants watered", "value": "2 / 3" },
+    { "type": "metric", "label": "Open tasks", "value": 4 },
+    { "type": "progress", "label": "Daily goal", "value": 3, "max": 5 }
+  ]
+}

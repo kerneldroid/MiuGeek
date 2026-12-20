@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem with MiuGeek.
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not post vulnerabilities or private data here. Use the private reporting route in SECURITY.md. Redact personal details, URLs, and credentials from logs and screenshots.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did this happen?
+      options:
+        - Unpacked Chromium extension
+        - Standalone HTML
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: MiuGeek version, browser, and operating system
+      placeholder: "0.2.0 / Chromium / Linux"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include relevant settings, whether this was an update, and your layout.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional sanitized screenshot or console excerpt

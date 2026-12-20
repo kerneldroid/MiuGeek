@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "widget-my-checklist",
+  "title": "Weekend checklist",
+  "tone": "primary",
+  "items": [
+    { "type": "badge", "value": "Weekend" },
+    { "type": "text", "value": "Bread, vegetables, tea" },
+    { "type": "metric", "label": "Done", "value": "3 / 5" },
+    { "type": "progress", "label": "Progress", "value": 3, "max": 5 }
+  ]
+}

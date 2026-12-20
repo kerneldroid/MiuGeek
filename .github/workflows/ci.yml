@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_call:
+    inputs:
+      release-tag:
+        description: Exact version tag; blank for ordinary CI.
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Install locked tools
+        working-directory: Tools
+        run: npm ci --no-audit --no-fund
+      - name: Unit and integration tests
+        working-directory: Tools
+        run: npm test
+      - name: Build both artifacts twice
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release-tag }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$RELEASE_TAG" ]]; then args+=(--tag "$RELEASE_TAG"); fi
+          first="$(mktemp -d)"
+          second="$(mktemp -d)"
+          for target in "$first" "$second"; do
+            archive="$(python3 Tools/package-extension.py --output-dir "$target" "${args[@]}")"
+            mobile="${archive%-Extension.zip}-Mobile.html"
+            node Tools/mobile.mjs "$mobile"
+          done
+          diff -qr "$first" "$second"
+          mkdir -p dist
+          cp -- "$first/"* dist/
+          (
+            cd dist
+            sha256sum -- MiuGeek-*-Extension.zip MiuGeek-*-Mobile.html > SHA256SUMS
+            sha256sum --strict --check SHA256SUMS
+          )
+          git rev-parse HEAD > dist/RELEASE-COMMIT
+      - name: Pass the tested release binaries to the publisher
+        if: inputs.release-tag != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-binaries
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

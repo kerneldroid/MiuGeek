@@ -1,0 +1,22 @@
+.weather-glyph {
+  display: block;
+  flex: none;
+  color: inherit;
+}
+.weather-glyph .weather-accent {
+  stroke: color-mix(in srgb, currentColor 78%, var(--p) 22%);
+}
+/* Keep the glyph readable over a warm, theme-derived weather tile, day or night. */
+#widgets .temp .climate .shape {
+  fill: color-mix(in srgb, var(--sun) 30%, var(--sand));
+  opacity: 1;
+}
+#widgets .temp .climate > .weather-glyph {
+  color: var(--sandText);
+  width: 74%;
+}
+.summary > .weather-glyph { width: 54px; }
+.day > .weather-glyph { width: 30px; }
+@media (forced-colors: active) {
+  .weather-glyph .weather-accent { stroke: currentColor; }
+}

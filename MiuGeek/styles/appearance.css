@@ -1,0 +1,586 @@
+/* Palette and image picker */
+.sample,
+.colors .head > div,
+.slider {
+  display: flex;
+  align-items: center;
+}
+.sample small {
+  display: block;
+  font-size: 13px;
+  color: var(--sub);
+  letter-spacing: 0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  justify-items: center;
+}
+.choices button {
+  width: 100%;
+  min-width: 0;
+  max-width: 56px;
+  background: transparent;
+}
+.swatchArt {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 50px;
+  aspect-ratio: 1;
+  transform: scale(0.87);
+  transition: transform 390ms var(--spatial);
+  pointer-events: none;
+}
+.swatchArt svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.swatchEdge {
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+.selected .swatchEdge {
+  opacity: 0.8;
+}
+.swatchArt i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: var(--onp);
+  background: var(--p);
+  width: 49%;
+  height: 49%;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.65);
+  transition:
+    opacity 130ms ease-out,
+    transform 300ms var(--spatial);
+  font-size: clamp(12px, 3.55vw, 16px);
+}
+.choices button.selected .swatchArt,
+.custom .selected .swatchArt {
+  transform: scale(1);
+}
+.selected .swatchArt i {
+  opacity: 1;
+  transform: none;
+  transition-delay: 55ms;
+}
+@media (hover: hover) {
+  .choices button:not(.selected):hover .swatchArt {
+    transform: scale(0.94);
+  }
+}
+.choices button:focus-visible {
+  outline-offset: 0;
+}
+.colors .custom label {
+  position: relative;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 15px;
+}
+.custom .swatchArt {
+  width: 44px;
+}
+@media (min-width: 781px) {
+  .colors {
+    container-type: inline-size;
+    --swatch-slot: min(50px, calc((100cqw - 14px) / 8));
+  }
+  .choices {
+    grid-template-columns: repeat(8, minmax(0, var(--swatch-slot)));
+    justify-content: space-between;
+  }
+  .custom .swatchArt {
+    width: var(--swatch-slot);
+  }
+}
+.custom label:has(:focus-visible) {
+  outline: 3px solid var(--p);
+  border-radius: 20px;
+  outline-offset: 2px;
+}
+.colors #seed {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+@media (max-width: 380px) {
+  .colors .head .pill {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .colors .head .pill i {
+    display: none;
+  }
+  .colors .head [data-do='undoColor'] {
+    min-width: 32px;
+  }
+}
+@media (forced-colors: active) {
+  .swatchArt svg {
+    forced-color-adjust: none;
+  }
+  .selected .swatchArt i {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+.slider {
+  gap: 12px;
+}
+.slider output {
+  min-width: 40px;
+  text-align: right;
+}
+.openPhotos {
+  justify-content: start;
+}
+.openPhotos i:last-child {
+  margin-left: auto;
+}
+@media (max-width: 620px) {
+  #editBar {
+    padding: 7px 8px 12px;
+  }
+  #editBar strong {
+    font-size: 16px;
+  }
+  #editBar p {
+    margin: 4px 12px 0;
+    font-size: 13px;
+  }
+  #editBar .head {
+    gap: 4px;
+  }
+  #editBar .pill {
+    padding-inline: 13px;
+    font-size: 14px;
+  }
+  [data-edit='true'] #hero {
+    display: none;
+  }
+  [data-edit='true'] #finder {
+    display: none;
+  }
+  [data-edit='true'] #shortcuts {
+    margin: 22px auto 14px;
+  }
+  .colors .pill {
+    font-size: 14px;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .colors .head {
+    gap: 4px;
+  }
+  .colors [data-do='undoColor'] {
+    min-width: 36px;
+  }
+}
+@media (max-width: 380px) {
+  #editBar .pill i {
+    display: none;
+  }
+}
+#widgets #weather,
+#widgets #calendar {
+  display: flex;
+}
+#widgets .wide {
+  height: auto;
+  flex: 1;
+  align-self: stretch;
+}
+#widgets #calendar .week {
+  margin: auto -2px 8px;
+  row-gap: 15px;
+}
+#widgets #calendar .week small {
+  font-size: 14px;
+  opacity: 0.82;
+}
+#widgets #calendar .week span {
+  font-size: 17px;
+}
+#widgets .temp .climate {
+  width: clamp(66px, 32cqw, 90px);
+  transform: translateY(-50%);
+  right: 1px;
+}
+#widgets .temp {
+  font-size: clamp(44px, 21cqw, 66px);
+  min-height: 62px;
+}
+#widgets .focusReadout {
+  font-size: clamp(36px, 21cqw, 63px);
+}
+#widgets #play {
+  width: clamp(50px, 27cqw, 78px);
+}
+#widgets .tit {
+  font-size: clamp(16px, 6.3cqw, 18px);
+}
+#widgets .status {
+  font-size: 14px;
+}
+#widgets #focus .wave svg {
+  height: 12px;
+}
+#widgets [data-kind='widget'] .tit {
+  opacity: 0;
+}
+#widgets [data-kind='widget'] .temp .climate {
+  right: 12%;
+  width: 74px;
+}
+#widgets [data-kind='widget'] .temp {
+  font-size: 47px;
+}
+#widgets [data-kind='widget'] {
+  min-height: 180px;
+}
+#widgets [data-kind='widget'] > .handle {
+  padding: 15px;
+}
+#widgets [data-kind='widget'] > .handle:after {
+  content: attr(data-label);
+  font-size: 15px;
+  margin: 7px 4px;
+  font-weight: 560;
+}
+#widgets [data-kind='widget'] > .handle:hover {
+  background: color-mix(in srgb, var(--paper) 13%, transparent);
+}
+@media (min-width: 1024px) {
+  #widgets #calendar .week {
+    margin: auto -3px 13px;
+    row-gap: 16px;
+  }
+}
+@container (max-width:280px) {
+  #widgets #calendar .week span {
+    font-size: 14px;
+  }
+  #widgets #calendar .week small {
+    font-size: 12px;
+  }
+  #widgets .status {
+    font-size: 12px;
+  }
+  #widgets .status small {
+    font-size: 12px;
+  }
+  #widgets .temp .climate {
+    width: 65px;
+  }
+}
+@container (max-width:559px) {
+  #weather .wide,
+  #calendar .wide {
+    padding-block: 17px;
+  }
+  #widgets #calendar .week {
+    margin: auto 0 0;
+    row-gap: 8px;
+  }
+  #widgets .temp .climate {
+    width: 68px;
+    right: clamp(0px, 5cqw, 18px);
+  }
+  #widgets .temp {
+    font-size: 50px;
+    min-height: 64px;
+  }
+  #widgets .tit {
+    font-size: 16px;
+  }
+  #widgets #play {
+    width: 60px;
+  }
+  #widgets .focusReadout {
+    font-size: 48px;
+  }
+  #widgets #calendar .week small {
+    font-size: 13px;
+  }
+  #widgets #calendar .week span {
+    font-size: 16px;
+  }
+}
+@media (min-width: 961px) {
+  #widgets .temp .climate {
+    width: 84px;
+  }
+  #widgets .temp {
+    font-size: 61px;
+  }
+  #widgets .focusReadout {
+    font-size: clamp(40px, 20.8cqw, 63px);
+  }
+  #widgets #play {
+    width: clamp(54px, 26cqw, 78px);
+  }
+  #widgets .tit {
+    font-size: 18px;
+  }
+  #weather .wide,
+  #calendar .wide {
+    padding: 22px 24px;
+  }
+}
+@media (max-width: 740px) {
+  #widgets article {
+    min-height: 164px;
+  }
+  #widgets article[data-kind='widget'] {
+    min-height: 184px;
+  }
+  #widgets #focus {
+    min-height: 158px;
+  }
+}
+#widgets article[data-kind='widget'] .timeRow {
+  margin-top: 12px;
+}
+#widgets #focus[data-kind='widget'] {
+  min-height: 184px;
+}
+#widgets article[data-kind='widget'] .climate {
+  width: 70px;
+}
+#widgets [data-kind='widget'] .wide {
+  padding-top: 32px;
+}
+#widgets #notes[data-kind='widget'] textarea {
+  margin-top: 18px;
+}
+#widgets #weather .temp .climate {
+  top: 49%;
+}
+#widgets .climate .shape {
+  fill: var(--sun);
+  opacity: 0.8;
+}
+[data-edit='true'] #hero:not([hidden]) {
+  height: 150px;
+  min-height: 150px;
+}
+@media (max-width: 620px) {
+  [data-edit='true'] #hero:not([hidden]) {
+    display: none;
+  }
+}
+.filled:hover,
+.segments button[aria-pressed='true']:hover {
+  background-color: var(--p);
+  color: var(--onp);
+}
+/* Keep dock hit targets independent of the smaller visual state layer. */
+#controls {
+  --dock-feedback-size: 38px;
+}
+#controls > button {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+#controls > button:active {
+  transform: none;
+}
+#controls > button::before {
+  content: '';
+  position: absolute;
+  width: var(--dock-feedback-size);
+  height: var(--dock-feedback-size);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--pc);
+  opacity: 0;
+  transform: scale(0.74);
+  transition:
+    transform 310ms var(--fast),
+    opacity 150ms ease-out,
+    background-color var(--fade);
+}
+#controls > button:enabled:is(:hover, :active)::before,
+#controls [data-do='pin'][aria-pressed='true']::before {
+  opacity: 1;
+  transform: none;
+}
+#controls [data-do='pin'][aria-pressed='true']::before {
+  background: var(--p);
+}
+#controls [data-do='pin'][aria-pressed='true'] {
+  color: var(--onp);
+}
+@media (max-width: 740px) {
+  #controls {
+    --dock-feedback-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #controls > button::before {
+    transition: none;
+  }
+}
+#widgets [data-kind='widget'] > .handle {
+  touch-action: pan-y;
+}
+#widgets [data-kind='widget'] > .handle i {
+  touch-action: none;
+  box-sizing: content-box;
+  padding: 9px;
+  font-size: 22px;
+}
+#widgets [data-kind='widget'] > .handle:after {
+  margin-top: 10px;
+}
+#widgets #calendar .week {
+  margin: auto -3px 14px;
+}
+#widgets #calendar .week small {
+  font-weight: 520;
+}
+#widgets .status small {
+  padding-inline: 8px;
+}
+#widgets .climate > svg:not(.shape) {
+  width: 80%;
+}
+#widgets .temp {
+  font-weight: 495;
+}
+#widgets > article .wide:focus-visible {
+  outline-offset: 1px;
+}
+#shortcuts > .handle:focus-visible,
+#shortcuts .handle:focus-visible {
+  border-radius: 18px;
+}
+#controls [data-do='pin'] i {
+  transition: transform 310ms var(--fast);
+}
+#controls [data-do='pin']:hover i {
+  transform: rotate(-25deg);
+}
+@media (max-width: 740px) {
+  #widgets #calendar .week {
+    margin: auto 0 2px;
+  }
+  #widgets #calendar .week small {
+    font-size: 13px;
+  }
+  #widgets #calendar .week span {
+    font-size: 16px;
+  }
+  #controls button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #widgets #focus .wave svg {
+    height: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .sample small {
+    font-size: 11px;
+  }
+  #settings .colors .head {
+    gap: 0;
+  }
+}
+@media (forced-colors: active) {
+  #hero .timeblock {
+    color: CanvasText;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='true'] body {
+    transition: color var(--fade);
+  }
+}
+#widgets[data-count='1'] {
+  align-items: stretch;
+}
+#widgets article:not(#focus):not(#notes) > .wide {
+  min-height: inherit;
+}
+#widgets [data-kind='widget'] > .handle:focus-visible {
+  outline-offset: 1px;
+}
+#controls button:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 780px) {
+}
+#widgets #focus .wave svg {
+  height: 10px;
+  overflow: visible;
+}
+#art {
+  background:
+    radial-gradient(ellipse at 95% 5%, var(--bright), transparent 70%),
+    linear-gradient(125deg, var(--deep), var(--middle));
+}
+body > #art {
+  position: fixed;
+  pointer-events: none;
+  overflow: hidden;
+}
+body > #art:after {
+  background: linear-gradient(110deg, #06131a8f, #02131a20 70%), linear-gradient(0deg, #09172344, #0811251c);
+}
+[data-wallpaper='true'] #hero {
+  background: none;
+}
+[data-wallpaper='true'] #shortcuts b {
+  color: white;
+  text-shadow:
+    0 1px 4px #061320,
+    0 1px 10px #061320;
+}
+[data-wallpaper='true'] #shortcuts span > .shape {
+  opacity: 1;
+}
+#infoPhoto {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  color: white;
+}
+#infoPhoto i {
+  font-size: 21px;
+  filter: drop-shadow(0 1px 3px #0009);
+}
+#infoPhoto:is(:hover, :active) {
+  background: transparent;
+}
+.photoDetail {
+  overflow-wrap: anywhere;
+  padding: 0 10px 6px;
+}
+#controls button:disabled {
+  opacity: 0.55;
+}
+#controls button:active i {
+  transform: scale(0.83);
+}
+#controls button i {
+  transition: transform 230ms var(--fast);
+}

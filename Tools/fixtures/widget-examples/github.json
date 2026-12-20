@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "widget-github-repo",
+  "title": "GitHub Desktop",
+  "tone": "tertiary",
+  "source": { "kind": "githubRepo", "owner": "desktop", "repo": "desktop" },
+  "items": [
+    { "type": "text", "value": "Public repository", "path": ["description"] },
+    { "type": "metric", "label": "Stars", "value": "—", "path": ["stargazers_count"] },
+    { "type": "metric", "label": "Forks", "value": "—", "path": ["forks_count"] },
+    { "type": "badge", "value": "GitHub", "path": ["license", "spdx_id"] }
+  ]
+}

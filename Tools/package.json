@@ -1,0 +1,9 @@
+{
+  "name": "miugeek-standalone-builder",
+  "private": true,
+  "version": "0.3.1",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "build": "node mobile.mjs", "test": "node --test *.test.mjs" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

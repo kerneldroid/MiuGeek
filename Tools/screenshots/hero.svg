@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="900" viewBox="0 0 1920 900">
+  <!-- Original offline artwork for the MiuGeek documentation fixture. -->
+  <defs>
+    <linearGradient id="sky" x2=".96" y2="1">
+      <stop stop-color="#132532"/><stop offset=".49" stop-color="#384f64"/><stop offset="1" stop-color="#98827c"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe1a7" stop-opacity=".6"/><stop offset=".43" stop-color="#f0b987" stop-opacity=".28"/><stop offset="1" stop-color="#d7a082" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake" x2=".62" y2="1">
+      <stop stop-color="#637f8b"/><stop offset=".7" stop-color="#273e51"/><stop offset="1" stop-color="#192a39"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#6d8192"/><stop offset="1" stop-color="#425669"/>
+    </linearGradient>
+    <linearGradient id="slope" x2="0" y2="1">
+      <stop stop-color="#152f39"/><stop offset="1" stop-color="#0c212b"/>
+    </linearGradient>
+    <g id="pine">
+      <path d="M0 0 -6 13h3l-7 11h4l-7 11h26L6 24h4L3 13h3z"/>
+      <path d="M-1.2 33h2.4v6h-2.4z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v900H0z"/>
+  <ellipse cx="1460" cy="365" rx="592" ry="415" fill="url(#glow)"/>
+  <circle cx="1455" cy="306" r="57" fill="#f9d5a4" opacity=".9"/>
+  <path fill="#bba3a1" opacity=".22" d="M0 337q216 11 445-19t432 2q89 18 197 6t297-26q96 8 132 28-130 17-386 42-192 15-339 3t-435-7Q136 375 0 366z"/>
+  <path fill="#42586d" d="M0 585 186 482l153 33 170-92 122 20 112 65 153-68 124 38 210-127 86 64 113-62 131 84 92-33 164 87 104-13v151H0z"/>
+  <path fill="url(#ridge)" d="m651 615 179-95 128-33 102 40 188-177 79 66 51 23 92-47 155 126 156-47 139 115v111H651z"/>
+  <path fill="#acb2b3" opacity=".62" d="m1039 530 209-180 79 66 51 23 92-47 83 68-82-32-71 43-72-21-36 9-44-64-88 94-38-9z"/>
+  <path fill="#72818d" opacity=".56" d="M0 568q360-61 652 15t512-15q178-32 315 11t441-7v75H0z"/>
+  <path fill="url(#lake)" d="M0 616q229 20 382-6 200-27 400 6 246 40 452-7 162-36 324-5 178 37 362-4v300H0z"/>
+  <g fill="none" stroke="#d6b7a1" stroke-linecap="round" opacity=".27">
+    <path d="M1296 637h301m-269 12h206m-122 18h239m-363 19h170m-188 27h248m-95 28h177m-520 7h170"/>
+    <path d="M1456 767h132m-464 24h228m-20 36h245" opacity=".55"/>
+  </g>
+  <path fill="#456173" opacity=".88" d="M0 573q149 9 359 49l188 30 125 44L0 790zm1920-20q-152 25-220 75-79 66-201 84l421 91z"/>
+  <path fill="url(#slope)" d="M0 683q126-31 247 21 133 73 269 71 113 2 199 42l115 83H0zm1920-59q-120 29-204 95-111 72-215 104l-94 77h513z"/>
+  <g fill="#0c2029">
+    <use href="#pine" transform="translate(87 554) scale(3.8)"/><use href="#pine" transform="translate(151 590) scale(3.2)"/>
+    <use href="#pine" transform="translate(225 645) scale(2.1)"/><use href="#pine" transform="translate(274 670) scale(2.2)"/>
+    <use href="#pine" transform="translate(324 713) scale(1.5)"/><use href="#pine" transform="translate(353 722) scale(1.7)"/>
+    <use href="#pine" transform="translate(1892 485) scale(4.8)"/><use href="#pine" transform="translate(1817 560) scale(3.5)"/>
+    <use href="#pine" transform="translate(1763 621) scale(2.7)"/><use href="#pine" transform="translate(1704 675) scale(2)"/>
+    <use href="#pine" transform="translate(1651 729) scale(1.5)"/><use href="#pine" transform="translate(1614 750) scale(1.5)"/>
+  </g>
+</svg>

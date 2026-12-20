@@ -1,0 +1,15 @@
+/* Provider switch, Markdown workspace and repository feed */
+#google {
+  flex: none;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 -9px;
+}
+#google img {
+  width: 28px;
+  height: 28px;
+}
+#google:hover {
+  background: var(--surface);
+}

@@ -1,0 +1,86 @@
+.layoutMotion #hero {
+  view-transition-name: scene;
+}
+.layoutMotion #topTools {
+  view-transition-name: tools;
+}
+.layoutMotion #editBar {
+  view-transition-name: bar;
+}
+.layoutMotion #finder {
+  view-transition-name: finder;
+}
+.layoutMotion #tray {
+  view-transition-name: tray;
+}
+.layoutMotion #shortcuts {
+  view-transition-name: sites;
+}
+.layoutMotion #calendar {
+  view-transition-name: calendar;
+}
+.layoutMotion #weather {
+  view-transition-name: weather;
+}
+.layoutMotion #focus {
+  view-transition-name: timer;
+}
+.layoutMotion #notes {
+  view-transition-name: notes;
+}
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--spatial);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-new(bar),
+::view-transition-new(tools),
+::view-transition-new(tray) {
+  animation: enterLayout 390ms var(--spatial) both;
+}
+::view-transition-old(bar),
+::view-transition-old(tools),
+::view-transition-old(tray) {
+  animation: enterLayout 185ms ease-in reverse both;
+}
+@keyframes enterLayout {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .mdTrack {
+    display: none;
+  }
+  .mdSlider input {
+    appearance: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='true'] #infoPhoto:active i {
+    transform: scale(0.84);
+  }
+  [data-motion='true'] #infoPhoto i {
+    transition: transform 280ms var(--fast);
+  }
+}
+@keyframes openSection {
+  from {
+    opacity: 0.55;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

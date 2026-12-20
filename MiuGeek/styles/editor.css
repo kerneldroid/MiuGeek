@@ -1,0 +1,228 @@
+/* Editing uses the same grid as the regular page. */
+#editBar {
+  position: sticky;
+  top: max(4px, env(safe-area-inset-top));
+  background: var(--paper);
+  color: var(--text);
+  padding: 10px 15px 13px;
+  border-radius: 28px;
+  box-shadow: 0 3px 20px #121e1b1c;
+  z-index: 6;
+  margin-bottom: 16px;
+}
+#editBar .head {
+  gap: 12px;
+}
+#editBar strong {
+  font-size: 20px;
+  font-weight: 550;
+  flex: 1;
+}
+#editBar p {
+  text-align: center;
+  color: var(--sub);
+  font-size: 14px;
+  margin: 0 12px;
+}
+[data-edit='true'] #hero {
+  height: 145px;
+  min-height: 0;
+  padding: 0 6% 20px;
+}
+[data-edit='true'] #clock {
+  font-size: 60px;
+}
+[data-edit='true'] #today {
+  font-size: 15px;
+}
+[data-edit='true'] #finder {
+  pointer-events: none;
+  opacity: 0.94;
+}
+[data-edit='true'] #shortcuts {
+  margin: 24px auto;
+}
+#tray {
+  margin: 0 auto 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+#tray button {
+  background: var(--surface);
+  gap: 6px;
+  padding-inline: 14px;
+  font-size: 14px;
+  font-weight: 530;
+}
+#tray button[data-do='restore'] {
+  background: var(--pc);
+  color: var(--pcText);
+}
+#tray i {
+  font-size: 20px;
+}
+[data-kind] {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.handle {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  user-select: none;
+}
+.handle:active {
+  cursor: grabbing;
+}
+[data-edit='true'] [data-kind] .handle img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+[data-kind='link'] .handle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  max-width: 100%;
+}
+[data-kind='link'] .handle:hover,
+[data-kind='link'] .handle:active {
+  background: none;
+}
+[data-kind='link'] b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  font-weight: 510;
+}
+[data-kind='widget'] > .handle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 15px 14px;
+  border-radius: inherit;
+  z-index: 2;
+}
+[data-kind='widget'] > .handle i {
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 50%;
+  padding: 7px;
+  width: auto;
+  font-size: 22px;
+}
+[data-edit='true'] article .tit {
+  opacity: 0;
+}
+[data-kind] .hideTile,
+[data-kind] .editLink {
+  position: absolute;
+  z-index: 3;
+  box-shadow: 0 2px 5px #17121919;
+  background: var(--paper);
+  color: var(--text);
+}
+.hideTile {
+  top: 11px;
+  right: 13px;
+  min-width: 40px;
+  min-height: 40px;
+}
+[data-kind] .editLink {
+  min-width: 30px;
+  min-height: 30px;
+  right: -1px;
+  top: -6px;
+  background: var(--p);
+  color: var(--onp);
+}
+.editLink i {
+  font-size: 17px;
+}
+.editLink:after,
+.hideTile:after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+[data-kind].held {
+  opacity: 0.29;
+}
+[data-kind].target,
+[data-kind].chosen {
+  outline: 3px solid var(--p);
+  outline-offset: 2px;
+}
+[data-kind].ghost {
+  position: fixed !important;
+  left: 0;
+  top: 0;
+  z-index: 11;
+  pointer-events: none;
+  opacity: 0.94;
+  box-shadow: 0 14px 25px #0e0f1c38;
+  transition: none;
+}
+.ghost[data-kind='link'] {
+  border-radius: 20px;
+  background: var(--paper) !important;
+  display: grid !important;
+  place-items: center;
+}
+.ghost[data-kind='link'] span {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.ghost[data-kind='link'] span > .shape {
+  fill: var(--surface);
+}
+.ghost[data-kind='link'] span svg:not(.shape) {
+  width: 26px;
+}
+.ghost[data-kind='widget'] .focusReadout span {
+  font-size: 44px;
+}
+.ghost[data-kind='widget'] .focusActions [data-do='play'] {
+  background: var(--green);
+  color: var(--onGreen);
+  position: relative;
+}
+.ghost[data-kind='widget'] .tit {
+  opacity: 0;
+}
+.ghost .focusReset { visibility: hidden; }
+
+.ghost .hideTile,
+.ghost .editLink {
+  display: none;
+}
+
+/* Keep the editor-only add action immediately beside the Shortcuts toggle. */
+.widget-editor-actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+#tray .widget-editor-add {
+  inline-size: 48px;
+  padding: 0;
+  background: var(--pc);
+  color: var(--pcText);
+}
+#tray .widget-editor-add:hover {
+  background: color-mix(in srgb, var(--pcText) 8%, var(--pc));
+}

@@ -1,0 +1,65 @@
+.m3-file-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+/* The original control remains in sequential keyboard and AT navigation. */
+.m3-file-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.m3-file-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 48px;
+  max-inline-size: 100%;
+  padding: 8px 15px;
+  border: 1px solid var(--outline);
+  /* 48px target: animate the visible 24px corner, not a clamped 999px value. */
+  border-radius: 24px;
+  color: var(--p);
+  font-size: .875rem;
+  font-weight: 550;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--fade),
+    border-radius 200ms cubic-bezier(.2, 0, 0, 1);
+}
+.m3-file-button svg { flex: none; }
+@media (hover: hover) {
+  .m3-file-button:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+.m3-file-input:focus-visible + .m3-file-button {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  outline: 3px solid var(--p);
+  outline-offset: 2px;
+}
+.m3-file-button:active,
+.m3-file-input:active + .m3-file-button {
+  border-radius: 15px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .m3-file-button { transition: none; }
+}
+:root[data-motion='false'] .m3-file-button { transition: none; }
+.m3-file-name {
+  flex: 1 1 100px;
+  min-width: 0;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+}

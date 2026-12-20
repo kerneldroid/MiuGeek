@@ -1,0 +1,52 @@
+/* Keep horizontal geometry stable when a modal locks document scrolling. */
+html {
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: var(--text);
+  border: 0;
+  background: var(--bg);
+  border-radius: 32px;
+  width: min(460px, calc(100% - 28px));
+  padding: 24px;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 56px #13070130;
+}
+dialog::backdrop {
+  background: #17121363;
+}
+dialog[open] {
+  animation: enter 440ms var(--spatial);
+}
+@keyframes enter {
+  from {
+    transform: translateY(24px) scale(0.94);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+h2,
+h3 {
+  font-weight: 520;
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-size: 27px;
+}
+h3 {
+  font-size: 22px;
+  margin: 4px 0 14px 10px;
+}
+dialog > .head {
+  margin-bottom: 18px;
+}
+dialog > .head button {
+  background: var(--surface);
+}

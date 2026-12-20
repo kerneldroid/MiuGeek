@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "MiuGeek",
+  "version": "0.3.1",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://duckduckgo.com/*",
+    "https://icons.duckduckgo.com/*",
+    "https://suggestqueries.google.com/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://commons.wikimedia.org/*",
+    "https://thumb.wikimedia.org/*",
+    "https://upload.wikimedia.org/*",
+    "https://api.inaturalist.org/*",
+    "https://inaturalist-open-data.s3.amazonaws.com/*",
+    "https://images-assets.nasa.gov/*",
+    "https://assets.science.nasa.gov/*",
+    "https://science.nasa.gov/*"
+  ],
+  "icons": {
+    "16": "assets/16.png",
+    "32": "assets/32.png",
+    "48": "assets/48.png",
+    "128": "assets/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src https://science.nasa.gov https://assets.science.nasa.gov https://images-assets.nasa.gov https://hacker-news.firebaseio.com https://api.github.com https://duckduckgo.com https://icons.duckduckgo.com https://suggestqueries.google.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://commons.wikimedia.org https://thumb.wikimedia.org https://upload.wikimedia.org https://api.inaturalist.org https://inaturalist-open-data.s3.amazonaws.com; img-src 'self' blob: data:; font-src 'self'; media-src blob:; frame-src 'none'; form-action 'none'"
+  }
+}

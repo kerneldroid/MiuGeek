@@ -1,0 +1,40 @@
+.custom-widget:not([hidden]) { min-width: 0; height: auto; align-content: start; }
+.custom-widget .m3-card { padding: 14px; }
+.custom-widget-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 4px 0; }
+.custom-widget-status small { color: var(--sub); }
+.custom-widget-status button { min-height: 36px; }
+
+/* Editing uses the live title, a real in-flow header, and no card-sized overlay. */
+.custom-widget[data-kind='widget'] .custom-widget-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+.custom-widget-head :is(.widget-card-handle, .widget-card-options) {
+  inline-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  background: var(--paper);
+  color: var(--text);
+}
+.custom-widget-head :is(.widget-card-handle, .widget-card-options):hover { background: var(--surface); }
+.custom-widget-head :is(.widget-card-handle, .widget-card-options):focus-visible { outline-offset: 1px; }
+.custom-widget-head .widget-card-handle i, .custom-widget-head .widget-card-options i { font-size: 22px; }
+.custom-widget[data-kind='widget'] .custom-widget-status button { display: none; }
+.ghost .widget-card-options { visibility: hidden; }
+
+.widget-manager { min-width: 0; max-width: 540px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; color: var(--text); }
+.widget-manager p, .widget-manager ul { margin: 0; }
+.widget-manager [role="status"] { min-height: 1lh; color: var(--sub); overflow-wrap: anywhere; }
+.widget-manager form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.widget-manager textarea { width: 100%; min-height: 138px; resize: vertical; box-sizing: border-box; border: 1px solid var(--outline); border-radius: 16px; padding: 12px; background: var(--high); color: var(--text); font: .85rem/1.5 ui-monospace, monospace; }
+.widget-manager [aria-invalid="true"] { outline: 2px solid var(--outline); }
+.widget-manager .m3-card { padding: 14px; }
+.widget-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.widget-actions .pill { min-height: 40px; }
+.widget-context-title { font-weight: 550; }
+.widget-context-title, .widget-endpoint { overflow-wrap: anywhere; }
+.widget-context-actions { --m3-group-row: var(--high); }
+.widget-context-action { justify-content: flex-start; gap: 12px; padding-inline: 14px; text-align: start; }
+.widget-context-action:hover { --m3-group-row: var(--pc); color: var(--pcText); }

@@ -1,0 +1,28 @@
+.status small,
+.ghMeta a {
+  display: inline-flex;
+  align-items: center;
+}
+.status small i {
+  font-size: 15px;
+  margin-right: 2px;
+}
+.status small i + i {
+  margin-left: 8px;
+}
+.ghMeta i {
+  font-size: 17px;
+  margin-right: 4px;
+}
+a[href^='https://open-meteo.com'] i {
+  vertical-align: middle;
+  margin-left: 4px;
+  font-size: 18px;
+}
+#mdTools button {
+  flex: 1 0 32px;
+  min-width: 32px;
+}
+#mdTools button i {
+  font-size: 22px;
+}

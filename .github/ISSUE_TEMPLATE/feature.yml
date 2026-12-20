@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a change to MiuGeek.
+title: "Feature: "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe the workflow that doesn't work well today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested behavior
+      description: Describe where the change belongs and how it should work on desktop or mobile.
+    validations:
+      required: true
+  - type: textarea
+    id: considerations
+    attributes:
+      label: Alternatives and tradeoffs
+      description: Note any privacy, accessibility, or compatibility concerns.

@@ -1,0 +1,8 @@
+{
+  "name": "miugeek-screenshots",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.24.0" },
+  "scripts": { "capture": "node capture.mjs" },
+  "devDependencies": { "playwright": "1.66.1" }
+}

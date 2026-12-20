@@ -1,0 +1,317 @@
+.colors .head {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.colors label {
+  cursor: pointer;
+  gap: 10px;
+  align-items: center;
+}
+.pill {
+  padding: 10px 18px;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 530;
+}
+#editor label {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+#editor input {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 16px;
+  padding: 15px;
+  margin-top: 6px;
+}
+.month {
+  text-align: center;
+}
+.month .head {
+  margin-bottom: 16px;
+  font-weight: 540;
+  font-size: 18px;
+}
+.month .pill {
+  margin-top: 18px;
+}
+.forecast a,
+.location a {
+  display: inline-block;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.forecast p,
+.location p {
+  margin-top: 14px;
+}
+.summary,
+.day {
+  align-items: center;
+  gap: 10px;
+}
+.summary {
+  margin: 16px 0;
+}
+.summary svg {
+  width: 78px;
+}
+.summary strong {
+  font-size: 24px;
+  font-weight: 540;
+}
+.day {
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.day b {
+  font-weight: 530;
+  min-width: 54px;
+}
+.day svg {
+  width: 32px;
+}
+.day span {
+  flex: 1;
+}
+.place .pill {
+  overflow-wrap: anywhere;
+}
+#places {
+  margin: 16px 0;
+  --m3-group-radius: 18px;
+}
+#places:empty { margin-block-start: 0; }
+#places > button {
+  padding: 8px 12px;
+  justify-content: start;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#places > button:hover { background: var(--high); }
+.spin {
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (max-width: 780px) {
+  #settings {
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    padding: max(14px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  }
+  #settings h2 {
+    font-size: 27px;
+    margin-left: 8px;
+  }
+  #settings > .head {
+    margin-bottom: 12px;
+  }
+  .panes {
+    --tab-rail-height: 56px;
+    --tab-gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--tab-rail-height) minmax(0, 1fr);
+    margin-top: 14px;
+  }
+  #sections {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .tabs {
+    width: 100%;
+    height: 56px;
+    flex-direction: row;
+    overflow: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+    padding: 4px;
+  }
+  .tabs button {
+    white-space: nowrap;
+    font-size: 14px;
+    gap: 7px;
+    padding-inline: 12px;
+  }
+  .tabs i {
+    font-size: 20px;
+  }
+  .row,
+  .block {
+    padding: 13px;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .segments button {
+    font-size: 13px;
+  }
+  .segments i {
+    display: none;
+  }
+
+  dialog {
+    padding: 18px;
+  }
+  .day {
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-motion='false'] *,
+[data-motion='false'] *::before,
+[data-motion='false'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (forced-colors: active) {
+  button,
+  .track,
+  .track span,
+  .current {
+    border: 1px solid ButtonText;
+  }
+  #art {
+    display: none;
+  }
+  .timeblock {
+    color: CanvasText;
+  }
+}
+#shortcuts[hidden] ~ #widgets {
+  margin-top: 36px;
+}
+@media (min-width: 930px) and (max-height: 800px) {
+  :root:not([data-layout='mobile']) body {
+    padding-block: 10px 20px;
+  }
+  :root:not([data-layout='mobile']) main {
+    margin-top: clamp(6px, calc(100svh - 714px), 22px);
+    width: min(100%, 1010px);
+  }
+  :root:not([data-layout='mobile']) #hero {
+    height: min(28cqw, 37svh);
+    min-height: 222px;
+  }
+  :root:not([data-layout='mobile']) #shortcuts {
+    margin: 24px auto 28px;
+  }
+  :root:not([data-layout='mobile']) article {
+    min-height: 164px;
+  }
+}
+@media (min-width: 741px) {
+  [data-layout='desktop'] main {
+    max-width: 1160px;
+  }
+  [data-layout='desktop'] #hero {
+    height: 26cqw;
+  }
+  [data-layout='desktop'] #finder {
+    max-width: 800px;
+  }
+}
+@media (max-width: 740px) {
+  [data-layout='desktop'] #shortcuts {
+    display: flex;
+    gap: 6px;
+  }
+  [data-layout='desktop'] #shortcuts > * {
+    width: clamp(62px, 14cqw, 80px);
+  }
+  [data-layout='desktop'] #shortcuts span {
+    width: 48px;
+    height: 48px;
+    border-radius: 18px;
+  }
+  [data-layout='desktop'] #shortcuts b {
+    font-size: 12px;
+  }
+}
+@container (min-width:560px) and (max-width:740px) {
+  #widgets[data-count='3'] article:nth-child(3 of :not([hidden])) {
+    grid-column: 1/-1;
+  }
+}
+@container (min-width:650px) and (max-width:840px) {
+  #today {
+    font-size: 15px;
+  }
+  #hero {
+    padding-bottom: 5%;
+  }
+}
+@container (max-width:390px) {
+  #today {
+    font-size: 11.8px;
+  }
+  #shortcuts b {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .colors label,
+  .colors button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .colors .pill {
+    padding-inline: 10px;
+  }
+  .colors .pill i {
+    font-size: 19px;
+  }
+}
+#suggest b {
+  font-weight: 660;
+}
+#suggest:not([hidden]) {
+  animation: expand 240ms var(--effect);
+  transform-origin: top;
+}
+@keyframes expand {
+  from {
+    opacity: 0.2;
+    transform: scaleY(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #suggest:not([hidden]) {
+    animation: none;
+  }
+}
+[data-motion='false'] #suggest:not([hidden]) {
+  animation: none;
+}
+@container (min-width:650px) and (max-width:840px) {
+  #shortcuts b {
+    font-size: 12px;
+  }
+}
+@media (max-width: 340px) {
+  #shortcuts b {
+    font-size: 11.5px;
+  }
+}
