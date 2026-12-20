@@ -84,6 +84,6 @@ jobs:
           fi
           built_commit="$(cat RELEASE-COMMIT)"
           [[ "$built_commit" =~ ^[0-9a-f]{40}$ ]]
-          tagged_commit="$(gh api "repos/$GH_REPO/commits/tags%2F$GITHUB_REF_NAME" --jq '.sha')"
+          tagged_commit="$(gh api "repos/$GH_REPO/commits/refs/tags/$GITHUB_REF_NAME" --jq '.sha')"
           [[ "$built_commit" == "$tagged_commit" ]] || { echo 'Remote tag does not point to the tested commit.' >&2; exit 1; }
           gh release create "$GITHUB_REF_NAME" "${files[@]}" --verify-tag --generate-notes --title "MiuGeek ${GITHUB_REF_NAME#v}"
